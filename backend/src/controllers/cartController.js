@@ -1,8 +1,8 @@
-const Cart = require('../models/cartModel')
-const asyncHaddler = require('../utils/asyncHaddler');
-const NotFoundErrorHaddler = require('../errors/NotFoundErrorHaddler');
-const BadrequestErrorHaddler = require('../errors/BadrequestErrorHaddler');
-const statusCodes = require('http-status-codes');
+import Cart from "../models/cartModel.js";
+import asyncHaddler from "../utils/asyncHaddler.js";
+import NotFoundErrorHaddler from "../errors/NotFoundErrorHaddler.js";
+import BadrequestErrorHaddler from "../errors/BadrequestErrorHaddler.js";
+import statusCodes from "http-status-codes";
 
 //get all cart items
 const getAllCartItems = asyncHaddler(async (req, res) => {
@@ -104,7 +104,7 @@ const deleteCartItems = asyncHaddler(async (req, res) => {
     res.status(200).json({success: true, message: "Item Deleted"})
 })
 
-module.exports = {
+export {
     getAllCartItems,
     createCartItems,
     getSingleCartItem,

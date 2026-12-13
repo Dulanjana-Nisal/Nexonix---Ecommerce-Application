@@ -4,4 +4,4 @@ const asyncHaddler = (fn)=>{
     }
 }
 
-module.exports = asyncHaddler;
+export default asyncHaddler;

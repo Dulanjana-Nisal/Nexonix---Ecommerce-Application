@@ -1,11 +1,11 @@
-const express = require('express');
-const { getAllProducts, addProducts, getSingleProduct,recommendProducts, updateProducts, deleteProducts } = require('../controllers/productsController');
-const verifyAdminMiddleware = require('../middlewares/verifyAdminMiddleware');
-const authenticationMiddleware = require('../middlewares/authenticationMiddleware');
+import express from "express";
+import { getAllProducts, addProducts, getSingleProduct, recommendProducts, updateProducts, deleteProducts } from "../controllers/productsController.js";
+import verifyAdminMiddleware from "../middlewares/verifyAdminMiddleware.js";
+import authenticationMiddleware from "../middlewares/authenticationMiddleware.js";
 const router = express.Router()
 
 router.route('/').get(getAllProducts).post(addProducts);
 router.route('/:id').get(getSingleProduct).patch(updateProducts).delete(authenticationMiddleware, verifyAdminMiddleware, deleteProducts);
 router.route('/:id/recommendations').get(recommendProducts);
 
-module.exports = router
+export default router

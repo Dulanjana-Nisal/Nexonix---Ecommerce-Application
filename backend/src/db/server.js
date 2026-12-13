@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from "mongoose";
 
 const dbConnection = async (url)=>{
     await mongoose.connect(url)
@@ -6,4 +6,4 @@ const dbConnection = async (url)=>{
             .catch((err)=>{console.log(err)})
 }
 
-module.exports = dbConnection;
+export default dbConnection;

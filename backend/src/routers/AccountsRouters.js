@@ -1,10 +1,10 @@
-const express = require('express');
-const { userSignup, userSignin, deleteUsers } = require('../controllers/accountsController');
-const authenticationMiddleware = require('../middlewares/authenticationMiddleware');
+import express from "express";
+import { userSignup, userSignin, deleteUsers } from "../controllers/accountsController.ts";
+import authenticationMiddleware from "../middlewares/authenticationMiddleware.js";
 const router = express.Router()
 
 router.route('/signup').post(userSignup);
 router.route('/signin').post(userSignin);
 router.route('/:id').delete(authenticationMiddleware, deleteUsers);
 
-module.exports = router
+export default router

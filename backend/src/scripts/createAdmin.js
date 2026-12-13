@@ -1,7 +1,7 @@
-const mongoose = require('mongoose')
-const Users = require('../models/usersModule')
-const bcrypt = require('bcryptjs')
-require('dotenv').config();
+import mongoose from "mongoose";
+import Users from "../models/usersModule.js";
+import bcrypt from "bcryptjs";
+import "dotenv/config";
 const createAdmin = async ()=>{
     try{
         await mongoose.connect(process.env.MONGO_URI)

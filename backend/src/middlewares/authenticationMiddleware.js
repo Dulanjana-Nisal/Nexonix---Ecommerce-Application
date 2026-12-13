@@ -1,6 +1,6 @@
-const BadrequestErrorHaddler = require("../errors/BadrequestErrorHaddler");
-const UnauthorizedErrorHaddler = require('../errors/UnauthorizedErrorHaddler')
-const jwt = require('jsonwebtoken');
+import BadrequestErrorHaddler from "../errors/BadrequestErrorHaddler.js";
+import UnauthorizedErrorHaddler from "../errors/UnauthorizedErrorHaddler.js";
+import jwt from "jsonwebtoken";
 
 const authenticationMiddleware  = (req,res,next)=>{
     const author = req.headers.authorization
@@ -20,4 +20,4 @@ const authenticationMiddleware  = (req,res,next)=>{
     next();
 }
 
-module.exports = authenticationMiddleware;
+export default authenticationMiddleware;

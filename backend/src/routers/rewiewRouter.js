@@ -1,9 +1,9 @@
-const express = require('express');
-const {getAllReviews,postReviews,deleteReview} = require('../controllers/rewiewController')
-const authenticationMiddleware = require('../middlewares/authenticationMiddleware')
+import express from "express";
+import { getAllReviews, postReviews, deleteReview } from "../controllers/rewiewController.js";
+import authenticationMiddleware from "../middlewares/authenticationMiddleware.js";
 const router = express.Router();
 
 router.route('/').get(getAllReviews).post(authenticationMiddleware, postReviews);
 router.route('/:id').delete(deleteReview);
 
-module.exports = router;
+export default router;

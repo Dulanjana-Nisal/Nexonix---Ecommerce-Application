@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from "mongoose";
 
 const ProductsSchema = mongoose.Schema({
     name: {
@@ -53,4 +53,4 @@ ProductsSchema.pre('save', function(){
     }
 })
 
-module.exports = mongoose.model('products', ProductsSchema);
+export default mongoose.model('products', ProductsSchema);

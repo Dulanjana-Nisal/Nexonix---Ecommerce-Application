@@ -1,9 +1,9 @@
-const Notification = require('../models/notificationModel');
-const asyncHaddler = require('../utils/asyncHaddler');
-const NotFoundErrorHaddler = require('../errors/NotFoundErrorHaddler');
-const statusCodes = require('http-status-codes');
-const BadrequestErrorHaddler = require('../errors/BadrequestErrorHaddler');
-const UnauthorizedErrorHaddler = require('../errors/UnauthorizedErrorHaddler');
+import Notification from "../models/notificationModel.js";
+import asyncHaddler from "../utils/asyncHaddler.js";
+import NotFoundErrorHaddler from "../errors/NotFoundErrorHaddler.js";
+import statusCodes from "http-status-codes";
+import BadrequestErrorHaddler from "../errors/BadrequestErrorHaddler.js";
+import UnauthorizedErrorHaddler from "../errors/UnauthorizedErrorHaddler.js";
 
 //get Notifications
 const getNotifications = asyncHaddler(async (req, res) => {
@@ -153,7 +153,7 @@ const deleteNotification = asyncHaddler(async (req, res) => {
     res.status(200).json({success: true, message: `${deleteNotification._id} is deleted!`})
 })
 
-module.exports = {
+export {
     getNotifications,
     getAllNotifications,
     addNotifications,

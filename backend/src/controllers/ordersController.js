@@ -1,8 +1,8 @@
-const Orders = require('../models/ordersModel');
-const asyncHaddler = require('../utils/asyncHaddler');
-const NotFoundErrorHaddler = require('../errors/NotFoundErrorHaddler');
-const statusCodes = require('http-status-codes');
-const UnauthorizedErrorHaddler = require('../errors/UnauthorizedErrorHaddler');
+import Orders from "../models/ordersModel.js";
+import asyncHaddler from "../utils/asyncHaddler.js";
+import NotFoundErrorHaddler from "../errors/NotFoundErrorHaddler.js";
+import statusCodes from "http-status-codes";
+import UnauthorizedErrorHaddler from "../errors/UnauthorizedErrorHaddler.js";
 
 //get orders
 const getOrders = asyncHaddler(async (req, res) => {
@@ -147,7 +147,7 @@ const deleteOrders = asyncHaddler(async (req, res) => {
     res.status(200).json({success: true, message: `${deleteOrder._id} is deleted!`})
 })
 
-module.exports = {
+export {
     getOrders,
     getAllOrders,
     createOrders,

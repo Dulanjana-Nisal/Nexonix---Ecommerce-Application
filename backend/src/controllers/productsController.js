@@ -1,8 +1,8 @@
-const Products = require('../models/productsModel');
-const asyncHaddler = require('../utils/asyncHaddler');
-const BadrequestErrorHaddler = require('../errors/BadrequestErrorHaddler');
-const NotFoundErrorHaddler = require('../errors/NotFoundErrorHaddler');
-const statusCodes = require('http-status-codes');
+import Products from "../models/productsModel.js";
+import asyncHaddler from "../utils/asyncHaddler.js";
+import BadrequestErrorHaddler from "../errors/BadrequestErrorHaddler.js";
+import NotFoundErrorHaddler from "../errors/NotFoundErrorHaddler.js";
+import statusCodes from "http-status-codes";
 
 //get all products
 const getAllProducts = asyncHaddler(async(req,res)=>{
@@ -151,7 +151,7 @@ const deleteProducts = asyncHaddler(async(req,res)=>{
     res.status(200).json({success: true, message: `${deleteProduct.name} is deleted!`})
 })
 
-module.exports = {
+export {
     getAllProducts,
     addProducts,
     getSingleProduct,

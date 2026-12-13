@@ -1,18 +1,16 @@
-require('dotenv').config();
-const dbConnection = require('./db/server');
-const errorHaddlerMiddleware = require('./middlewares/errorHaddlerMiddleware');
-const notFoundMiddleware = require('./middlewares/notFoundMiddlewaare')
-
-const cors = require('cors');
-const accounts = require('./routers/accountsRouters');
-const products = require('./routers/productsRouters');
-const orders = require('./routers/ordersRouters');
-const cart = require('./routers/cartRouters');
-const review = require('./routers/rewiewRouter')
-const notifications = require('./routers/notificationRouters');
-const users = require('./routers/usersRouter');
-
-const express = require('express');
+import "dotenv/config";
+import dbConnection from "./db/server.js";
+import errorHaddlerMiddleware from "./middlewares/errorHaddlerMiddleware.js";
+import notFoundMiddleware from "./middlewares/notFoundMiddlewaare.js";
+import cors from "cors";
+import accounts from "./routers/AccountsRouters.js";
+import products from "./routers/productsRouters.js";
+import orders from "./routers/ordersRouters.js";
+import cart from "./routers/cartRouters.js";
+import review from "./routers/rewiewRouter.js";
+import notifications from "./routers/notificationRouters.js";
+import users from "./routers/usersRouter.js";
+import express from "express";
 const app = express();  
 
 //middleware

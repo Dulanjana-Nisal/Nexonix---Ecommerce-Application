@@ -1,4 +1,4 @@
-const statusCodes = require('http-status-codes');
+import statusCodes from "http-status-codes";
 
 const errorHaddlerMiddleware = (err,req,res,next)=>{
     let customErrors = {
@@ -57,4 +57,4 @@ const errorHaddlerMiddleware = (err,req,res,next)=>{
     })
 }
 
-module.exports = errorHaddlerMiddleware;
+export default errorHaddlerMiddleware;

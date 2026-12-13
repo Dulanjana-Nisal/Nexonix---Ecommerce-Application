@@ -4,14 +4,14 @@
   "description": "",
   "main": "src/app.js",
   "scripts": {
-    "dev": "nodemon --legacy-watch src/app.js",
-    "admin": "node src/scripts/createAdmin.js",
+    "start": "tsx src/app.js",
+    "dev": "tsx watch src/app.js",
     "test": "echo \"Backend Tests passed\" && exit 0"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",

@@ -1,7 +1,7 @@
-const NotFoundErrorHaddler = require('../errors/NotFoundErrorHaddler');
-const Reviews = require('../models/reviewsModel');
-const asyncHaddler = require('../utils/asyncHaddler');
-const statusCodes = require('http-status-codes');
+import NotFoundErrorHaddler from "../errors/NotFoundErrorHaddler.js";
+import Reviews from "../models/reviewsModel.js";
+import asyncHaddler from "../utils/asyncHaddler.js";
+import statusCodes from "http-status-codes";
 
 // get all reviews
 const getAllReviews = asyncHaddler(async (req,res) => {
@@ -69,7 +69,7 @@ const deleteReview = asyncHaddler( async (req,res) => {
     res.status(statusCodes.OK).json({success: true, message: 'Review Deleted!', data: deleteOne})
 })
 
-module.exports = {
+export {
     getAllReviews,
     postReviews,
     deleteReview

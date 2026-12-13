@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from "mongoose";
 
 const cartItemSchema = mongoose.Schema({
     productId: {
@@ -44,4 +44,4 @@ CartSchema.pre('findOneAndUpdate', function(){
    
 })
 
-module.exports = mongoose.model('carts', CartSchema);  
+export default mongoose.model('carts', CartSchema);

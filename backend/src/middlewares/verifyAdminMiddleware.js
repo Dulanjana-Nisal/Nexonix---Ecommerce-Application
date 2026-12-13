@@ -1,4 +1,4 @@
-const UnauthorizedErrorHaddler = require('../errors/UnauthorizedErrorHaddler')
+import UnauthorizedErrorHaddler from "../errors/UnauthorizedErrorHaddler.js";
 
 function verifyAdminMiddleware(req,res,next){
     //check if atherization is done!
@@ -14,4 +14,4 @@ function verifyAdminMiddleware(req,res,next){
     next()
 }
 
-module.exports = verifyAdminMiddleware;
+export default verifyAdminMiddleware;

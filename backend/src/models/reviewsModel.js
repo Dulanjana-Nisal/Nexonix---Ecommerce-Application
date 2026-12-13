@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from "mongoose";
 
 const ReviewSchema = mongoose.Schema(
     {
@@ -28,4 +28,4 @@ const ReviewSchema = mongoose.Schema(
     }, {timestamps: true}
 )
 
-module.exports = mongoose.model('Reviews', ReviewSchema);
+export default mongoose.model('Reviews', ReviewSchema);

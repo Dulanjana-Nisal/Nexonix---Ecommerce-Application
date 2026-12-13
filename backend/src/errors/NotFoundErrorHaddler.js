@@ -1,5 +1,5 @@
-const CustomErrorHaddler = require("./CustomErrorHaddler");
-const statusCodes = require('http-status-codes');
+import CustomErrorHaddler from "./CustomErrorHaddler.js";
+import statusCodes from "http-status-codes";
 
 class NotFoundErrorHaddler extends CustomErrorHaddler{
     constructor(message){
@@ -9,4 +9,4 @@ class NotFoundErrorHaddler extends CustomErrorHaddler{
     }
 }
 
-module.exports = NotFoundErrorHaddler;
+export default NotFoundErrorHaddler;

@@ -1,7 +1,7 @@
-const statusCodes = require('http-status-codes');
+import statusCodes from "http-status-codes";
 
 const notFoundMiddleware = (req,res,next)=>{
     res.status(statusCodes.NOT_FOUND).send('Route not found')
 }
 
-module.exports = notFoundMiddleware;
+export default notFoundMiddleware;

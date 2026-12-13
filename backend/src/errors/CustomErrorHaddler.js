@@ -4,4 +4,4 @@ class CustomErrorHaddler extends Error{
     }
 }
 
-module.exports = CustomErrorHaddler;
+export default CustomErrorHaddler;

@@ -1,6 +1,6 @@
-const mongoose = require('mongoose');
-const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
+import mongoose from "mongoose";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 
 // user schema
 const UserSchema = mongoose.Schema({
@@ -46,4 +46,4 @@ UserSchema.methods.decodePassword = async function (userPassword) {
     return await bcrypt.compare(userPassword, this.password)
 }
 
-module.exports = mongoose.model('users', UserSchema);
+export default mongoose.model('users', UserSchema);

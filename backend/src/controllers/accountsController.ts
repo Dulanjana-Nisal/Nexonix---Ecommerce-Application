@@ -1,9 +1,9 @@
-const Users = require('../models/usersModule')
-const asyncHaddler = require('../utils/asyncHaddler');
-const BadrequestErrorHaddler = require('../errors/BadrequestErrorHaddler');
-const NotFoundErrorHaddler = require('../errors/NotFoundErrorHaddler');
-const statusCodes = require('http-status-codes');
-require('dotenv').config()
+import Users from "../models/usersModule.js";
+import asyncHaddler from "../utils/asyncHaddler.js";
+import BadrequestErrorHaddler from "../errors/BadrequestErrorHaddler.js";
+import NotFoundErrorHaddler from "../errors/NotFoundErrorHaddler.js";
+import statusCodes from "http-status-codes";
+import "dotenv/config";
 
 //user signup constroller
 const userSignup = asyncHaddler(async (req,res)=>{
@@ -56,7 +56,7 @@ const deleteUsers = asyncHaddler(async(req,res)=>{
     res.status(statusCodes.OK).json({success: true, message: `${userId} user is deleted`})
 })
 
-module.exports = {
+export {
     userSignup,
     userSignin,
     deleteUsers

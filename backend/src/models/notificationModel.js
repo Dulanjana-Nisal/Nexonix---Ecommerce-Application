@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from "mongoose";
 
 const NotifictionSchema = mongoose.Schema({
     userId: {
@@ -31,4 +31,4 @@ const NotifictionSchema = mongoose.Schema({
     }
 }, {timestamps: true})
 
-module.exports = mongoose.model('notifications', NotifictionSchema)
+export default mongoose.model('notifications', NotifictionSchema)

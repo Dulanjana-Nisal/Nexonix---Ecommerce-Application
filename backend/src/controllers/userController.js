@@ -1,8 +1,8 @@
-const BadrequestErrorHaddler = require('../errors/BadrequestErrorHaddler')
-const NotFoundErrorHaddler = require('../errors/NotFoundErrorHaddler')
-const UnauthorizedErrorHaddler = require('../errors/UnauthorizedErrorHaddler')
-const Users = require('../models/usersModule')
-const asyncHaddler = require('../utils/asyncHaddler')
+import BadrequestErrorHaddler from "../errors/BadrequestErrorHaddler.js";
+import NotFoundErrorHaddler from "../errors/NotFoundErrorHaddler.js";
+import UnauthorizedErrorHaddler from "../errors/UnauthorizedErrorHaddler.js";
+import Users from "../models/usersModule.js";
+import asyncHaddler from "../utils/asyncHaddler.js";
 
 //get all users data
 const getAllUsers = asyncHaddler(async(req,res) => {
@@ -69,7 +69,7 @@ const deleteUsers = asyncHaddler(async(req,res)=>{
     res.status(200).json({success: true, data: deleteUser})
 })
 
-module.exports = {
+export {
     getAllUsers,
     deleteUsers,
     updateUsers,
