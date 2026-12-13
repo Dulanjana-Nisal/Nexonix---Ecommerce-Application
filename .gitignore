@@ -1,3 +1,4 @@
 .env
 !.env.example
 /docs
+node_modules/
