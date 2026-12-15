@@ -7,6 +7,12 @@ import BadrequestErrorHaddler from "../errors/BadrequestErrorHaddler.js";
 import UnauthorizedErrorHaddler from "../errors/UnauthorizedErrorHaddler.js";
 
 type NoParams = Record<string, never>
+type ObjType = {
+    userId: string;
+    receiver?: 'admin' | 'user';
+    type?: string;
+    isread?: boolean;
+}
 
 //get Notifications
 type QueryData = {
@@ -14,15 +20,9 @@ type QueryData = {
     status: string;
     receiver: string;
     page?: string | number;
-    limit?: string: number;
+    limit?: string | number;
 }
 
-type ObjType = {
-    userId: string;
-    receiver?: 'admin' | 'user';
-    type?: string;
-    isread?: boolean;
-}
 const getNotifications = asyncHaddler(async (req: Request<NoParams, unknown, unknown, QueryData>, res: Response) => {
     const { type, status, receiver } = req.query
 
@@ -79,14 +79,22 @@ const getNotifications = asyncHaddler(async (req: Request<NoParams, unknown, unk
 })
 
 //get All Notifications
-const getAllNotifications = asyncHaddler(async (req, res) => {
+type NotificationQuery = {
+    type: string;
+    status: boolean | string;
+    receiver: 'admin' | 'user';
+    isread: boolean | string;
+}
+
+const getAllNotifications = asyncHaddler(async (req: Request<NoParams, unknown, unknown, NotificationQuery>, res: Response) => {
     const { type, status, receiver } = req.query
 
-    let queryObject = { userId: req.user._id };
+    let queryObject: ObjType = { userId: req.user._id };
 
     // get admin notification
     if (req.user.role === 'admin') {
         queryObject = {
+            userId: req.user?._id,
             receiver: 'admin'
         }
         if (req.query.receiver === 'user') {
@@ -98,7 +106,7 @@ const getAllNotifications = asyncHaddler(async (req, res) => {
     if (req.user.role === 'user') {
         queryObject = {
             receiver: 'user',
-            userId: req.user._id
+            userId: req.user?._id
         }
         if (receiver === 'admin') {
             throw new UnauthorizedErrorHaddler('Not authorized!')
@@ -126,7 +134,16 @@ const getAllNotifications = asyncHaddler(async (req, res) => {
 })
 
 //create nofidcations
-const addNotifications = asyncHaddler(async (req, res) => {
+type NotificationBody = {
+    userId: string;
+    type: 'orders' | 'products' | 'users' | 'deletes';
+    receiver: 'admin' | 'user';
+    title: string;
+    message: string;
+    isRead?: boolean;
+}
+
+const addNotifications = asyncHaddler(async (req: Request<NoParams, unknown, NotificationBody>, res: Response) => {
     const addNotifications = await Notification.create(req.body)
     if (!addNotifications) {
         throw new BadrequestErrorHaddler('Create notification faild!')
@@ -135,7 +152,7 @@ const addNotifications = asyncHaddler(async (req, res) => {
 })
 
 //get single notification
-const getSingleNotification = asyncHaddler(async (req, res) => {
+const getSingleNotification = asyncHaddler(async (req: Request<{id: string}>, res: Response) => {
     const paramId = req.params.id;
     const singleNotification = await Notification.find({ _id: paramId })
 
@@ -146,7 +163,7 @@ const getSingleNotification = asyncHaddler(async (req, res) => {
 })
 
 //update notification
-const updateNotification = asyncHaddler(async (req, res) => {
+const updateNotification = asyncHaddler(async (req: Request<{id: string}>, res: Response) => {
     const paramID = req.params.id
 
     const updateNotification = await Notification.findOneAndUpdate({ _id: paramID }, req.body, { runValidators: true, returnDocument: 'after' })
@@ -158,7 +175,7 @@ const updateNotification = asyncHaddler(async (req, res) => {
 })
 
 //delete notification
-const deleteNotification = asyncHaddler(async (req, res) => {
+const deleteNotification = asyncHaddler(async (req: Request<{id: string}> , res: Response) => {
     const paremID = req.params.id;
     const deleteNotification = await Notification.findOneAndDelete({ _id: paremID })
     if (!deleteNotification || deleteNotification.length == 0) {
