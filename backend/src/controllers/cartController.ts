@@ -16,10 +16,11 @@ type QueryData = {
 const getAllCartItems = asyncHaddler(async (req: Request<NoParams, unknown, unknown, QueryData>, res: Response) => {
     const { availability } = req.query;
 
-    let queryObject: { userId: string; availability?: boolean } = {userId: req.user._id};
+    let queryObject: { userId: string; availability?: boolean } = { userId: req.user._id };
+
     //Cart items filter by product
-     if(availability){
-        queryObject.availability = availability==='false' ? false : true;
+    if (availability) {
+        queryObject.availability = availability === 'false' ? false : true;
     }
     //Cart items paging
     const page = Number(req.query.page) || 1;
@@ -39,22 +40,31 @@ const getAllCartItems = asyncHaddler(async (req: Request<NoParams, unknown, unkn
         data: allCartItems,
         page: page,
     })
-}) 
+})
 
 //add Cart items
-const createCartItems = asyncHaddler(async (req, res) => {
+type RequestBody = {
+    userId: string;
+    items: {
+        productId: string;
+    }
+}
+const createCartItems = asyncHaddler(async (req: Request<NoParams, unknown, RequestBody>, res: Response) => {
+
     //check cart is already create
     req.body.userId = req.user._id;
-    const itemCart = await Cart.findOne({userId: req.user._id})
+    const itemCart = await Cart.findOne({ userId: req.user._id });
+
     //check product is already exsist
-    const checkProducts = await Cart.findOne({userId: req.body.userId,  "items.productId": req.body.items.productId})
+    const checkProducts = await Cart.findOne({ userId: req.body.userId, "items.productId": req.body.items.productId });
+
     let result = Cart
-    if(itemCart){
-        if(checkProducts){
+    if (itemCart) {
+        if (checkProducts) {
             throw new BadrequestErrorHaddler('Product already in cart!')
         }
-        result =  result.updateOne(
-            {userId: req.user._id},
+        result = result.updateOne(
+            { userId: req.user._id },
             {
                 $push: {
                     items: req.body.items
@@ -62,54 +72,54 @@ const createCartItems = asyncHaddler(async (req, res) => {
             }
         )
     }
-    else{
+    else {
         result = result.create(req.body)
     }
     const createCart = await result;
-    res.status(statusCodes.CREATED).json({success: true, message: createCart, data: req.body.items})
+    res.status(statusCodes.CREATED).json({ success: true, message: createCart, data: req.body.items })
 
 })
 
 //get single Cart items
-const getSingleCartItem = asyncHaddler(async (req, res) => {
+const getSingleCartItem = asyncHaddler(async (req: Request<{ id: string }>, res: Response) => {
     //get order by id
     const paremID = req.params.id;
-    const singleCartItem = await Cart.findOne({_id: paremID})
-    if(!singleCartItem){
+    const singleCartItem = await Cart.findOne({ _id: paremID })
+    if (!singleCartItem) {
         throw new NotFoundErrorHaddler('Order not found!')
     }
-    res.status(statusCodes.OK).json({success: true, data: singleCartItem})
+    res.status(statusCodes.OK).json({ success: true, data: singleCartItem })
 })
 
 //update Cart items
-const updateCartItems = asyncHaddler(async (req, res) => {
-    const paremID = req.params.id; 
-        const updateCartItem = await Cart.findOneAndUpdate({_id: paremID},req.body,{runValidators: true, returnDocument: 'after'})
-        res.status(statusCodes.OK).json({success: true, data: updateCartItem})
+const updateCartItems = asyncHaddler(async (req: Request<{ id: string }, unknown, {}>, res: Response) => {
+    const paremID = req.params.id;
+    const updateCartItem = await Cart.findOneAndUpdate({ _id: paremID }, req.body, { runValidators: true, returnDocument: 'after' })
+    res.status(statusCodes.OK).json({ success: true, data: updateCartItem })
 })
 
 //delete Cart items
-const deleteCartItems = asyncHaddler(async (req, res) => {
+const deleteCartItems = asyncHaddler(async (req: Request<{ id: string }>, res: Response) => {
     const paremID = req.params.id;
     const userID = req.user._id;
 
-    const user = await Cart.findOne({userId: userID})
-    const findProduct = user.items.find(item=>item.productId == paremID)
+    const user = await Cart.findOne({ userId: userID })
+    const findProduct = user.items.find(item => item.productId == paremID)
     const deleteCartItem = await Cart.updateOne(
-        {userId: userID},
-            {
-                $pull: {
-                    items: {productId: paremID}
-                }
+        { userId: userID },
+        {
+            $pull: {
+                items: { productId: paremID }
             }
+        }
     )
-    if(!deleteCartItem){
+    if (!deleteCartItem) {
         throw new BadrequestErrorHaddler('Delete Item Faild!');
     }
-    if(!findProduct){
+    if (!findProduct) {
         throw new NotFoundErrorHaddler('Product not found!');
     }
-    res.status(200).json({success: true, message: "Item Deleted"})
+    res.status(200).json({ success: true, message: "Item Deleted" })
 })
 
 export {
