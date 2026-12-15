@@ -6,14 +6,12 @@ import NotFoundErrorHaddler from "../errors/NotFoundErrorHaddler.js";
 import statusCodes from "http-status-codes";
 import "dotenv/config";
 
-type RequestBody = {
-    email: string;
-    role?: 'admin' | 'user'
-    password?: string;
-}
-
 //user signup constroller
-const userSignup = asyncHaddler(async (req: Request<RequestBody>, res: Response) => {
+type SignupBody = {
+    email: string | undefined;
+    role: 'admin' | 'user' | undefined;
+}
+const userSignup = asyncHaddler(async (req: Request<Record<string, never>, unknown, SignupBody>, res: Response) => {
     if (req.body.email === process.env.ADMIN_EMAIL) {
         req.body.role = 'admin'
     }
@@ -25,12 +23,21 @@ const userSignup = asyncHaddler(async (req: Request<RequestBody>, res: Response)
     if (!token) {
         throw new BadrequestErrorHaddler('Token is not created')
     }
-    res.status(statusCodes.CREATED).json({ success: true, data: signup, token: token })
+    return res.status(statusCodes.CREATED).json({ success: true, data: signup, token: token })
 })
 
 //user signin controller
-const userSignin = asyncHaddler(async (req: Request<RequestBody>, res: Response) => {
+type SigninBody = {
+    email: string | undefined;
+    password: string | undefined;
+}
+const userSignin = asyncHaddler(async (req: Request<Record<string, never>, unknown, SigninBody>, res: Response) => {
     const { email, password } = req.body
+    
+    //make sure email and password not empty spaces
+    if (!email || !password) {
+        throw new BadrequestErrorHaddler('Email and Password required!')
+    }
 
     //check user is registerd
     const signin = await Users.findOne({ email: email })
@@ -38,10 +45,6 @@ const userSignin = asyncHaddler(async (req: Request<RequestBody>, res: Response)
         throw new NotFoundErrorHaddler('User not Found!')
     }
 
-    //make sure email and password not empty spaces
-    if (!email || !password) {
-        throw new BadrequestErrorHaddler('Email and Password required!')
-    }
     //check password is correct
     const checkPass: boolean = await signin.decodePassword(password)
     if (!checkPass) {
@@ -49,7 +52,7 @@ const userSignin = asyncHaddler(async (req: Request<RequestBody>, res: Response)
     }
 
     const token = await signin.createJWT(signin)
-    res.status(statusCodes.OK).json({
+    return res.status(statusCodes.OK).json({
         success: true,
         user:
         {
@@ -65,16 +68,16 @@ const userSignin = asyncHaddler(async (req: Request<RequestBody>, res: Response)
 
 //delete users
 const deleteUsers = asyncHaddler(async (req: Request<{ id: string }>, res: Response) => {
-    const userId = req.params?.id;
+    const userId = req.params.id;
 
     if (!userId) throw new Error("Wrong User id!");
 
     const deleteUser = await Users.findOneAndDelete({ _id: userId })
 
     if (!deleteUser) {
-        res.status(statusCodes.BAD_REQUEST).json({ success: false, message: `Not user found with ${userId} user ID` })
+        return res.status(statusCodes.BAD_REQUEST).json({ success: false, message: `Not user found with ${userId} user ID` })
     }
-    res.status(statusCodes.OK).json({ success: true, message: `${userId} user is deleted` })
+    return res.status(statusCodes.OK).json({ success: true, message: `${userId} user is deleted` })
 })
 
 export {
