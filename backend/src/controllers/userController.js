@@ -73,5 +73,4 @@ export {
     getAllUsers,
     deleteUsers,
     updateUsers,
-    deleteUsers
 }
