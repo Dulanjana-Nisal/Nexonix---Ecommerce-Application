@@ -1,14 +1,22 @@
+import { Request, Response } from 'express';
 import Cart from "../models/cartModel.js";
 import asyncHaddler from "../utils/asyncHaddler.js";
 import NotFoundErrorHaddler from "../errors/NotFoundErrorHaddler.js";
 import BadrequestErrorHaddler from "../errors/BadrequestErrorHaddler.js";
 import statusCodes from "http-status-codes";
 
+type NoParams = Record<string, never>
+
 //get all cart items
-const getAllCartItems = asyncHaddler(async (req, res) => {
+type QueryData = {
+    availability: boolean | string | undefined;
+    page: string | number | undefined;
+    limit: string | number | undefined;
+}
+const getAllCartItems = asyncHaddler(async (req: Request<NoParams, unknown, unknown, QueryData>, res: Response) => {
     const { availability } = req.query;
 
-    let queryObject = {userId: req.user._id};
+    let queryObject: { userId: string; availability?: boolean } = {userId: req.user._id};
     //Cart items filter by product
      if(availability){
         queryObject.availability = availability==='false' ? false : true;
