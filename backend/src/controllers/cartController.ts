@@ -33,7 +33,7 @@ const getAllCartItems = asyncHaddler(async (req: Request<NoParams, unknown, unkn
     //count all Cart items
     const allCartItemsCount = await Cart.find(queryObject);
 
-    res.status(statusCodes.OK).json({
+    return res.status(statusCodes.OK).json({
         success: true,
         all_result: allCartItemsCount.length,
         page_result: allCartItems.length,
@@ -76,7 +76,7 @@ const createCartItems = asyncHaddler(async (req: Request<NoParams, unknown, Requ
         result = result.create(req.body)
     }
     const createCart = await result;
-    res.status(statusCodes.CREATED).json({ success: true, message: createCart, data: req.body.items })
+    return res.status(statusCodes.CREATED).json({ success: true, message: createCart, data: req.body.items })
 
 })
 
@@ -88,7 +88,7 @@ const getSingleCartItem = asyncHaddler(async (req: Request<{ id: string }>, res:
     if (!singleCartItem) {
         throw new NotFoundErrorHaddler('Order not found!')
     }
-    res.status(statusCodes.OK).json({ success: true, data: singleCartItem })
+    return res.status(statusCodes.OK).json({ success: true, data: singleCartItem })
 })
 
 //update Cart items
@@ -119,7 +119,7 @@ const deleteCartItems = asyncHaddler(async (req: Request<{ id: string }>, res: R
     if (!findProduct) {
         throw new NotFoundErrorHaddler('Product not found!');
     }
-    res.status(200).json({ success: true, message: "Item Deleted" })
+    return res.status(200).json({ success: true, message: "Item Deleted" });
 })
 
 export {
