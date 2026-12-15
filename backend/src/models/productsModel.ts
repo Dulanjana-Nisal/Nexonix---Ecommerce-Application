@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const ProductsSchema = mongoose.Schema({
+const ProductsSchema = new mongoose.Schema({
     name: {
         type: String,
         required: [true, 'Product name is required!'],

@@ -3,7 +3,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
 // user schema
-const UserSchema = mongoose.Schema({
+const UserSchema = new mongoose.Schema({
     name: {
         type: String,
         required: [true, 'Name is required'],
@@ -37,12 +37,30 @@ UserSchema.pre('save', async function () {
 })
 
 //create jwt token
-UserSchema.methods.createJWT = function (userData) {
-    return jwt.sign({ _id: userData._id, name: userData.name, email: userData.email, role: userData.role, joined: this.createdAt }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN })
+type UserData = {
+    _id: string;
+    name: string;
+    email: string;
+    role: string;
+    joined: Date;
+}
+UserSchema.methods.createJWT = function (userData: UserData) {
+    return jwt.sign(
+        { 
+            _id: userData._id, 
+            name: userData.name, 
+            email: userData.email, 
+            role: userData.role, 
+            joined: this.createdAt 
+        }, 
+        process.env.JWT_SECRET, 
+        {
+            expiresIn: process.env.JWT_EXPIRES_IN 
+        })
 }
 
 //password decode
-UserSchema.methods.decodePassword = async function (userPassword) {
+UserSchema.methods.decodePassword = async function (userPassword: string) {
     return await bcrypt.compare(userPassword, this.password)
 }
 

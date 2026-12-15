@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const NotifictionSchema = mongoose.Schema({
+const NotifictionSchema = new mongoose.Schema({
     userId: {
         type: String,
         required: [true, 'User id is required! This can filter what user can display notifications']

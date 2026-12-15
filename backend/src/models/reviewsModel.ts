@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const ReviewSchema = mongoose.Schema(
+const ReviewSchema = new mongoose.Schema(
     {
         productId: {
             type: mongoose.Schema.Types.ObjectId,

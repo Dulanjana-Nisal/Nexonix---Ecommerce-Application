@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const OrdersSchema = mongoose.Schema({
+const OrdersSchema = new mongoose.Schema({
     userId: {
         type: mongoose.Schema.Types.ObjectId,
         required: [true, 'User id is required!'],

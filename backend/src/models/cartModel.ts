@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const cartItemSchema = mongoose.Schema({
+const cartItemSchema = new mongoose.Schema({
     productId: {
         type: mongoose.Schema.Types.ObjectId,
         required: [true, 'Product id is required!']
@@ -27,7 +27,7 @@ const cartItemSchema = mongoose.Schema({
     }
 }, {timestamps: true})
 
-const CartSchema = mongoose.Schema({
+const CartSchema = new mongoose.Schema({
     userId: {
         type: mongoose.Schema.Types.ObjectId,
         required: [true, 'userId is required!']
