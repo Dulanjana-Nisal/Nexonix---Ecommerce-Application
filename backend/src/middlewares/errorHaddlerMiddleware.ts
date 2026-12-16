@@ -1,7 +1,12 @@
+import { ErrorRequestHandler } from "express";
 import statusCodes from "http-status-codes";
 
-const errorHaddlerMiddleware = (err,req,res,next)=>{
-    let customErrors = {
+const errorHaddlerMiddleware: ErrorRequestHandler = (err, req, res, next)=>{
+    let customErrors: {
+        message: string;
+        status: number;
+        code: string;
+    } = {
         message: err.message || 'Server is not responding...',
         status: err.status || statusCodes.INTERNAL_SERVER_ERROR,
         code: err.code || 'INTERNAL_SERVER_ERROR'
@@ -37,7 +42,7 @@ const errorHaddlerMiddleware = (err,req,res,next)=>{
         customErrors.code = 'UNAUTHORIZED'
     }    
 
-    //check dupicate errors
+    //check duplicate errors
     try{
         if(err.cause.code === 11000){
             customErrors.message = 'Email is already exist!',
@@ -48,7 +53,7 @@ const errorHaddlerMiddleware = (err,req,res,next)=>{
     }
     catch(err){}
 
-    res.status(customErrors.status).json({
+    return res.status(customErrors.status).json({
         success: false,
         message: customErrors.message,
         errors: {
