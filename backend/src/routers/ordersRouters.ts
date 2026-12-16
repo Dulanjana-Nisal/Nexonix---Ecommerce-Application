@@ -1,6 +1,6 @@
 import express from "express";
-import { getOrders, getAllOrders, createOrders, getSingleOrders, updateOrders, deleteOrders } from "../controllers/ordersController.js";
-import authenticationMiddleware from "../middlewares/authenticationMiddleware.js";
+import { getOrders, getAllOrders, createOrders, getSingleOrders, updateOrders, deleteOrders } from "../controllers/ordersController.ts";
+import authenticationMiddleware from "../middlewares/authenticationMiddleware.ts";
 const router = express.Router()
 
 router.route('/').get(authenticationMiddleware, getOrders).post(authenticationMiddleware,createOrders);

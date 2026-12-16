@@ -1,6 +1,6 @@
 import express from "express";
-import { getAllUsers, deleteUsers, updateUsers } from "../controllers/userController.js";
-import authenticationMiddleware from "../middlewares/authenticationMiddleware.js";
+import { getAllUsers, deleteUsers, updateUsers } from "../controllers/userController.ts";
+import authenticationMiddleware from "../middlewares/authenticationMiddleware.ts";
 
 const router = express.Router();
 

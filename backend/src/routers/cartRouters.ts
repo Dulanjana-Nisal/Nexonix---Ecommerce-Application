@@ -1,6 +1,6 @@
-import authenticationMiddleware from "../middlewares/authenticationMiddleware.js";
+import authenticationMiddleware from "../middlewares/authenticationMiddleware.ts";
 import express from "express";
-import { getAllCartItems, createCartItems, getSingleCartItem, updateCartItems, deleteCartItems } from "../controllers/cartController.js";
+import { getAllCartItems, createCartItems, getSingleCartItem, updateCartItems, deleteCartItems } from "../controllers/cartController.ts";
 const router = express.Router()
 
 router.route('/').get(authenticationMiddleware, getAllCartItems).post(authenticationMiddleware, createCartItems);

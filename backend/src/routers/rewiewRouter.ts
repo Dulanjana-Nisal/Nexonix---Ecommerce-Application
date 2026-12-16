@@ -1,6 +1,6 @@
 import express from "express";
-import { getAllReviews, postReviews, deleteReview } from "../controllers/rewiewController.js";
-import authenticationMiddleware from "../middlewares/authenticationMiddleware.js";
+import { getAllReviews, postReviews, deleteReview } from "../controllers/rewiewController.ts";
+import authenticationMiddleware from "../middlewares/authenticationMiddleware.ts";
 const router = express.Router();
 
 router.route('/').get(getAllReviews).post(authenticationMiddleware, postReviews);
