@@ -1,9 +1,9 @@
-import { NextFunction, Request, Response } from "express";
+import { NextFunction, Request, Response, RequestHandler } from "express";
 import BadrequestErrorHaddler from "../errors/BadrequestErrorHaddler.js";
 import UnauthorizedErrorHaddler from "../errors/UnauthorizedErrorHaddler.js";
 import jwt from "jsonwebtoken";
 
-const authenticationMiddleware = (req: Request, res: Response, next: NextFunction) => {
+const authenticationMiddleware: RequestHandler<any, any, any, any> = (req: Request, res: Response, next: NextFunction) => {
     const author = req.headers.authorization
     const token: string | undefined = author.split(' ')[1]
 
