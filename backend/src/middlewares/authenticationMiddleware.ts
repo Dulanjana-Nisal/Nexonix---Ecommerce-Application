@@ -1,19 +1,21 @@
+import { NextFunction, Request, Response } from "express";
 import BadrequestErrorHaddler from "../errors/BadrequestErrorHaddler.js";
 import UnauthorizedErrorHaddler from "../errors/UnauthorizedErrorHaddler.js";
 import jwt from "jsonwebtoken";
 
-const authenticationMiddleware  = (req,res,next)=>{
+const authenticationMiddleware = (req: Request, res: Response, next: NextFunction) => {
     const author = req.headers.authorization
-    const token = author.split(' ')[1]
+    const token: string | undefined = author.split(' ')[1]
 
-    //check token brokens
-    if(!token || !author.startsWith('Bearer ')){
+    //check if toke is broke
+    if (!token || !author.startsWith('Bearer ')) {
         throw new BadrequestErrorHaddler('Token Error')
     }
-    //veryfi token
+
+    // verify token
     const user = jwt.verify(token, process.env.JWT_SECRET)
 
-    if(!user){
+    if (!user) {
         throw new UnauthorizedErrorHaddler('User Athorized Faild!')
     }
     req.user = user;
