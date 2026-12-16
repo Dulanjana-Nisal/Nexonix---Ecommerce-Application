@@ -3,7 +3,17 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
 // user schema
-const UserSchema = new mongoose.Schema({
+export interface IUser {
+    name: string;
+    email: string;
+    password: string;
+    role: 'user' | 'admin';
+    createdAt?: Date;
+
+    createJWT(): string;
+    decodePassword(userPassword: string): Promise<boolean>;
+}
+const UserSchema = new mongoose.Schema<IUser>({
     name: {
         type: String,
         required: [true, 'Name is required'],
@@ -37,23 +47,21 @@ UserSchema.pre('save', async function () {
 })
 
 //create jwt token
-type UserData = {
-    _id: string;
-    name: string;
-    email: string;
-    role: string;
-    joined: Date;
-}
-UserSchema.methods.createJWT = function (userData: UserData) {
+UserSchema.methods.createJWT = function (this: IUser & mongoose.Document) {
+    const jwt_secret = process.env.JWT_SECRET;
+
+    if(!jwt_secret){
+        throw new Error("JWT secret missing!")
+    }
     return jwt.sign(
         { 
-            _id: userData._id, 
-            name: userData.name, 
-            email: userData.email, 
-            role: userData.role, 
+            _id: this._id, 
+            name: this.name, 
+            email: this.email, 
+            role: this.role, 
             joined: this.createdAt 
         }, 
-        process.env.JWT_SECRET, 
+            jwt_secret,
         {
             expiresIn: process.env.JWT_EXPIRES_IN 
         })
@@ -64,4 +72,4 @@ UserSchema.methods.decodePassword = async function (userPassword: string) {
     return await bcrypt.compare(userPassword, this.password)
 }
 
-export default mongoose.model('users', UserSchema);
+export default mongoose.model<IUser>('users', UserSchema);

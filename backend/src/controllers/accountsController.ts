@@ -19,7 +19,7 @@ const userSignup = asyncHaddler(async (req: Request<Record<string, never>, unkno
     if (!signup) {
         throw new BadrequestErrorHaddler('User signup error!')
     }
-    const token = await signup.createJWT(signup)
+    const token = signup.createJWT()
     if (!token) {
         throw new BadrequestErrorHaddler('Token is not created')
     }
@@ -51,7 +51,7 @@ const userSignin = asyncHaddler(async (req: Request<Record<string, never>, unkno
         throw new BadrequestErrorHaddler('Invalid Password!')
     }
 
-    const token = await signin.createJWT(signin)
+    const token = await signin.createJWT()
     return res.status(statusCodes.OK).json({
         success: true,
         user:
