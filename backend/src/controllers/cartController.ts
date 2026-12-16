@@ -1,8 +1,7 @@
 import { Request, Response } from 'express';
-import Cart from "../models/cartModel.js";
-import asyncHaddler from "../utils/asyncHaddler.js";
-import NotFoundErrorHaddler from "../errors/NotFoundErrorHaddler.js";
-import BadrequestErrorHaddler from "../errors/BadrequestErrorHaddler.js";
+import Cart from "../models/cartModel.ts";
+import asyncHaddler from "../utils/asyncHaddler.ts";
+import { NotFoundErrorHaddler, BadrequestErrorHaddler } from "../errors/index.ts";
 import statusCodes from "http-status-codes";
 
 type NoParams = Record<string, never>
@@ -43,27 +42,37 @@ const getAllCartItems = asyncHaddler(async (req: Request<NoParams, unknown, unkn
 })
 
 //add Cart items
-type RequestBody = {
-    userId: string;
-    items: {
-        productId: string;
-    }
+type CartItemsTypes = {
+    productId: string;
+    name: string;
+    quantity?: number;
+    availability: boolean;
+    price: number;
+    image?: string;
 }
-const createCartItems = asyncHaddler(async (req: Request<NoParams, unknown, RequestBody>, res: Response) => {
+type CartBodyType = {
+    userId: string;
+    items: CartItemsTypes[];
+    totle_items: number;
+}
+
+const createCartItems = asyncHaddler(async (req: Request<NoParams, unknown, CartBodyType>, res: Response) => {
 
     //check cart is already create
     req.body.userId = req.user._id;
+    const existProductId = req.body.items.map((item) => item.productId);
+
     const itemCart = await Cart.findOne({ userId: req.user._id });
 
-    //check product is already exsist
-    const checkProducts = await Cart.findOne({ userId: req.body.userId, "items.productId": req.body.items.productId });
+    //check product is already exist
+    const checkProducts = await Cart.findOne({ userId: req.body.userId, "items.productId": existProductId });
 
-    let result = Cart
+    let createCart: any;
     if (itemCart) {
         if (checkProducts) {
             throw new BadrequestErrorHaddler('Product already in cart!')
         }
-        result = result.updateOne(
+        createCart = await Cart.findOneAndUpdate(
             { userId: req.user._id },
             {
                 $push: {
@@ -73,9 +82,8 @@ const createCartItems = asyncHaddler(async (req: Request<NoParams, unknown, Requ
         )
     }
     else {
-        result = result.create(req.body)
+        createCart = await Cart.create(req.body)
     }
-    const createCart = await result;
     return res.status(statusCodes.CREATED).json({ success: true, message: createCart, data: req.body.items })
 
 })
@@ -104,7 +112,7 @@ const deleteCartItems = asyncHaddler(async (req: Request<{ id: string }>, res: R
     const userID = req.user._id;
 
     const user = await Cart.findOne({ userId: userID })
-    const findProduct = user.items.find(item => item.productId == paremID)
+    const findProduct = user.items.find(item => item.productId.toString() === paremID)
     const deleteCartItem = await Cart.updateOne(
         { userId: userID },
         {

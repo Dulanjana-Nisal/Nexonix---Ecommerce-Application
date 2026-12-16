@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
-import Products from "../models/productsModel.js";
-import asyncHaddler from "../utils/asyncHaddler.js";
+import Products from "../models/productsModel.ts";
+import asyncHaddler from "../utils/asyncHaddler.ts";
 import NotFoundErrorHaddler from "../errors/NotFoundErrorHaddler.js";
 import statusCodes from "http-status-codes";
 
@@ -10,7 +10,7 @@ type MongoNameTypes = { $regex: string; $options: string; }
 type productsQueryType = {
     search?: string;
     category?: string;
-    availability?: string | boolean;
+    availability?: boolean;
     productId?: string;
     sortBy?: string;
     brand?: string;
@@ -25,10 +25,10 @@ type ProductsBodyType = {
     image?: string;
     stock: number;
     price: number;
-    ratings: number;
+    ratings?: number;
     description: string;
-    keywords: string;
-    category: ['computers','laptops','components','gamings','softwares'];
+    keywords: ['wireless','gaming','computer','desktop','laptop','hardware','mouse','keyboard','RGB','external','portable','speed','storage','streaming','USB'];
+    category: 'computers' | 'laptops' | 'components' | 'gamings' | 'softwares';
     brand?: string;
     availability?: boolean;
 }
@@ -37,7 +37,7 @@ type QueryObjectType = {
     brand?: string;
     category?: string;
     _id?: string;
-    availability?: string | boolean;
+    availability?: boolean;
     price?: MongoPricesTypes;
     ratings?: MongoPricesTypes;
 }
@@ -78,7 +78,7 @@ const getAllProducts = asyncHaddler(async (req: Request<NoParams, unknown, unkno
     }
     //product filter by availability
     if (availability) {
-        queryObject.availability = availability === 'false' ? false : true;
+        queryObject.availability = !availability ? false : true;
     }
     //products filters by rangers price
     if (pr) {

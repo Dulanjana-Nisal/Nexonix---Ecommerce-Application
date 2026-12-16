@@ -177,11 +177,11 @@ const updateNotification = asyncHaddler(async (req: Request<{id: string}>, res: 
 //delete notification
 const deleteNotification = asyncHaddler(async (req: Request<{id: string}> , res: Response) => {
     const paremID = req.params.id;
-    const deleteNotification = await Notification.findOneAndDelete({ _id: paremID })
-    if (!deleteNotification || deleteNotification.length == 0) {
+    const deleteNotifications = await Notification.findOneAndDelete({ _id: paremID })
+    if (!deleteNotifications || [deleteNotifications].length == 0) {
         throw new NotFoundErrorHaddler('Notification not found!');
     }
-    res.status(200).json({ success: true, message: `${deleteNotification._id} is deleted!` })
+    res.status(200).json({ success: true, message: `${deleteNotifications._id} is deleted!` })
 })
 
 export {
