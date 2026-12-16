@@ -1,10 +1,8 @@
 import { Request, Response } from "express";
-import Notification from "../models/notificationModel.js";
-import asyncHaddler from "../utils/asyncHaddler.js";
-import NotFoundErrorHaddler from "../errors/NotFoundErrorHaddler.js";
+import Notification from "../models/notificationModel.ts";
+import asyncHaddler from "../utils/asyncHaddler.ts";
+import { NotFoundErrorHaddler, BadrequestErrorHaddler, UnauthorizedErrorHaddler } from "../errors/index.ts";
 import statusCodes from "http-status-codes";
-import BadrequestErrorHaddler from "../errors/BadrequestErrorHaddler.js";
-import UnauthorizedErrorHaddler from "../errors/UnauthorizedErrorHaddler.js";
 
 type NoParams = Record<string, never>
 type ObjType = {
@@ -152,7 +150,7 @@ const addNotifications = asyncHaddler(async (req: Request<NoParams, unknown, Not
 })
 
 //get single notification
-const getSingleNotification = asyncHaddler(async (req: Request<{id: string}>, res: Response) => {
+const getSingleNotification = asyncHaddler(async (req: Request<{ id: string }>, res: Response) => {
     const paramId = req.params.id;
     const singleNotification = await Notification.find({ _id: paramId })
 
@@ -163,7 +161,7 @@ const getSingleNotification = asyncHaddler(async (req: Request<{id: string}>, re
 })
 
 //update notification
-const updateNotification = asyncHaddler(async (req: Request<{id: string}>, res: Response) => {
+const updateNotification = asyncHaddler(async (req: Request<{ id: string }>, res: Response) => {
     const paramID = req.params.id
 
     const updateNotification = await Notification.findOneAndUpdate({ _id: paramID }, req.body, { runValidators: true, returnDocument: 'after' })
@@ -175,7 +173,7 @@ const updateNotification = asyncHaddler(async (req: Request<{id: string}>, res: 
 })
 
 //delete notification
-const deleteNotification = asyncHaddler(async (req: Request<{id: string}> , res: Response) => {
+const deleteNotification = asyncHaddler(async (req: Request<{ id: string }>, res: Response) => {
     const paremID = req.params.id;
     const deleteNotifications = await Notification.findOneAndDelete({ _id: paremID })
     if (!deleteNotifications || [deleteNotifications].length == 0) {

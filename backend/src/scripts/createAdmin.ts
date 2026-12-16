@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import Users from "../models/usersModule.js";
+import Users from "../models/usersModule.ts";
 import bcrypt from "bcryptjs";
 import "dotenv/config";
 const createAdmin = async ()=>{

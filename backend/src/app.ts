@@ -1,15 +1,15 @@
 import "dotenv/config";
-import dbConnection from "./db/server.js";
-import errorHaddlerMiddleware from "./middlewares/errorHaddlerMiddleware.js";
-import notFoundMiddleware from "./middlewares/notFoundMiddlewaare.js";
+import dbConnection from "./db/server.ts";
+import errorHaddlerMiddleware from "./middlewares/errorHaddlerMiddleware.ts";
+import notFoundMiddleware from "./middlewares/notFoundMiddlewaare.ts";
 import cors from "cors";
-import accounts from "./routers/AccountsRouters.js";
-import products from "./routers/productsRouters.js";
-import orders from "./routers/ordersRouters.js";
-import cart from "./routers/cartRouters.js";
-import review from "./routers/rewiewRouter.js";
-import notifications from "./routers/notificationRouters.js";
-import users from "./routers/usersRouter.js";
+import accounts from "./routers/AccountsRouters.ts";
+import products from "./routers/productsRouters.ts";
+import orders from "./routers/ordersRouters.ts";
+import cart from "./routers/cartRouters.ts";
+import review from "./routers/rewiewRouter.ts";
+import notifications from "./routers/notificationRouters.ts";
+import users from "./routers/usersRouter.ts";
 import express from "express";
 const app = express();  
 
@@ -31,15 +31,15 @@ app.use(errorHaddlerMiddleware)
 app.use(notFoundMiddleware)
 
 //database connection
-const PORT = process.env.PORT || 5000
-const connection = async ()=>{
+const PORT: string | number = process.env.PORT || 5000
+const connection = async (): Promise<void> =>{
     try{
         await dbConnection(process.env.MONGO_URI)
         app.listen(PORT, ()=>{
             console.log(`Server running on port ${PORT}`)
         })
     }
-    catch(err){
+    catch(err: unknown){
         console.log(err)
     }
 }

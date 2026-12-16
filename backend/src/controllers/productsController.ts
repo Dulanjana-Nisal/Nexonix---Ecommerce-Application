@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import Products from "../models/productsModel.ts";
 import asyncHaddler from "../utils/asyncHaddler.ts";
-import NotFoundErrorHaddler from "../errors/NotFoundErrorHaddler.js";
+import { NotFoundErrorHaddler } from "../errors/index.ts";
 import statusCodes from "http-status-codes";
 
 type NoParams = Record<string, never>
@@ -27,7 +27,7 @@ type ProductsBodyType = {
     price: number;
     ratings?: number;
     description: string;
-    keywords: ['wireless','gaming','computer','desktop','laptop','hardware','mouse','keyboard','RGB','external','portable','speed','storage','streaming','USB'];
+    keywords: ['wireless', 'gaming', 'computer', 'desktop', 'laptop', 'hardware', 'mouse', 'keyboard', 'RGB', 'external', 'portable', 'speed', 'storage', 'streaming', 'USB'];
     category: 'computers' | 'laptops' | 'components' | 'gamings' | 'softwares';
     brand?: string;
     availability?: boolean;
@@ -136,7 +136,7 @@ const addProducts = asyncHaddler(async (req: Request<NoParams, unknown, Products
 });
 
 // get single products
-const getSingleProduct = asyncHaddler(async (req: Request<{id: string}>, res: Response) => {
+const getSingleProduct = asyncHaddler(async (req: Request<{ id: string }>, res: Response) => {
     //get product by id
     const paremID = req.params.id;
     const singleProduct = await Products.findOne({ _id: paremID })
@@ -147,7 +147,7 @@ const getSingleProduct = asyncHaddler(async (req: Request<{id: string}>, res: Re
 });
 
 // products Recommendations
-const recommendProducts = asyncHaddler(async (req: Request<{id: string}>, res: Response) => {
+const recommendProducts = asyncHaddler(async (req: Request<{ id: string }>, res: Response) => {
     const paremID = req.params.id;
     const getProductDetails = await Products.findOne({ _id: paremID });
     const productCategory = getProductDetails.category;
@@ -179,7 +179,7 @@ const recommendProducts = asyncHaddler(async (req: Request<{id: string}>, res: R
 });
 
 // update products
-const updateProducts = asyncHaddler(async (req: Request<{id: string}, unknown, ProductsBodyType >, res: Response) => {
+const updateProducts = asyncHaddler(async (req: Request<{ id: string }, unknown, ProductsBodyType>, res: Response) => {
     const paremID = req.params.id;
     if (req.body.stock === 0 || req.body.availability == false) {
         req.body.availability = false
@@ -192,7 +192,7 @@ const updateProducts = asyncHaddler(async (req: Request<{id: string}, unknown, P
 });
 
 // delete products
-const deleteProducts = asyncHaddler(async (req: Request<{id: string}>, res: Response) => {
+const deleteProducts = asyncHaddler(async (req: Request<{ id: string }>, res: Response) => {
     const paremID = req.params.id;
     const deleteProduct = await Products.findOneAndDelete({ _id: paremID })
     if (!deleteProduct) {

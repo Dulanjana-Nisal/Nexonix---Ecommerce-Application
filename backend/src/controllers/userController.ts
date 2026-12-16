@@ -1,9 +1,7 @@
 import { Request, Response } from "express";
-import BadrequestErrorHaddler from "../errors/BadrequestErrorHaddler.js";
-import NotFoundErrorHaddler from "../errors/NotFoundErrorHaddler.js";
-import UnauthorizedErrorHaddler from "../errors/UnauthorizedErrorHaddler.js";
-import Users from "../models/usersModule.js";
-import asyncHaddler from "../utils/asyncHaddler.js";
+import { BadrequestErrorHaddler, NotFoundErrorHaddler, UnauthorizedErrorHaddler } from "../errors/index.ts";
+import Users from "../models/usersModule.ts";
+import asyncHaddler from "../utils/asyncHaddler.ts";
 
 type NoParam = Record<string, never>
 type MongoNameTypes = { $regex: string; $options: string; }

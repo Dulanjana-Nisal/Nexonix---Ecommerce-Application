@@ -1,9 +1,8 @@
 import { Request, Response } from 'express';
-import Orders from "../models/ordersModel.js";
-import asyncHaddler from "../utils/asyncHaddler.js";
-import NotFoundErrorHaddler from "../errors/NotFoundErrorHaddler.js";
+import Orders from "../models/ordersModel.ts";
+import asyncHaddler from "../utils/asyncHaddler.ts";
+import { NotFoundErrorHaddler, UnauthorizedErrorHaddler } from "../errors/index.ts";
 import statusCodes from "http-status-codes";
-import UnauthorizedErrorHaddler from "../errors/UnauthorizedErrorHaddler.js";
 
 type NoParams = Record<string, never>
 type MongoTypes = {

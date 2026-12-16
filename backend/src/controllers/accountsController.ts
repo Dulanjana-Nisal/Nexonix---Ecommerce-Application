@@ -1,8 +1,7 @@
 import { Request, Response } from "express";
-import Users from "../models/usersModule.js";
+import Users from "../models/usersModule.ts";
 import asyncHaddler from "../utils/asyncHaddler.js";
-import BadrequestErrorHaddler from "../errors/BadrequestErrorHaddler.js";
-import NotFoundErrorHaddler from "../errors/NotFoundErrorHaddler.js";
+import { BadrequestErrorHaddler, NotFoundErrorHaddler } from "../errors/index.ts";
 import statusCodes from "http-status-codes";
 import "dotenv/config";
 
@@ -33,7 +32,7 @@ type SigninBody = {
 }
 const userSignin = asyncHaddler(async (req: Request<Record<string, never>, unknown, SigninBody>, res: Response) => {
     const { email, password } = req.body
-    
+
     //make sure email and password not empty spaces
     if (!email || !password) {
         throw new BadrequestErrorHaddler('Email and Password required!')

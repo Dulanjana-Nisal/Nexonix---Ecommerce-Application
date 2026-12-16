@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
-import NotFoundErrorHaddler from "../errors/NotFoundErrorHaddler.js";
-import Reviews from "../models/reviewsModel.js";
-import asyncHaddler from "../utils/asyncHaddler.js";
+import { NotFoundErrorHaddler } from "../errors/index.ts";
+import Reviews from "../models/reviewsModel.ts";
+import asyncHaddler from "../utils/asyncHaddler.ts";
 import statusCodes from "http-status-codes";
 
 type NoParams = Record<string, never>
