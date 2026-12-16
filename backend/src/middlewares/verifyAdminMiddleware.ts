@@ -1,7 +1,9 @@
+import { NextFunction, Request, Response } from "express";
 import UnauthorizedErrorHaddler from "../errors/UnauthorizedErrorHaddler.js";
 
-function verifyAdminMiddleware(req,res,next){
-    //check if atherization is done!
+function verifyAdminMiddleware(req: Request, res: Response, next: NextFunction){
+    
+    //check if authorization is done!
     if(!req.user.role){
         throw new UnauthorizedErrorHaddler('User Athorized Faild!')
     }
