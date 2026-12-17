@@ -1,0 +1,34 @@
+import mongoose from "mongoose";
+import Users from "../models/usersModule.ts";
+import bcrypt from "bcryptjs";
+import "dotenv/config";
+const createAdmin = async ()=>{
+    try{
+        await mongoose.connect(process.env.MONGO_URI)
+
+        //check admin already in registered
+        const check = await Users.findOne({email: process.env.ADMIN_EMAIL})
+        if(check){
+            console.log('Admin already exist')
+            process.exit();
+        }
+
+        //admin registration
+        const salt = await bcrypt.genSalt(10);
+        const hashPassword = await bcrypt.hash("#D123u45l#", salt);
+        const admin = await Users.create({
+            name : "Dulanjana Nisal (Admin)",
+            email: process.env.ADMIN_EMAIL,
+            password: hashPassword,
+            role: 'admin'
+        })
+        console.log(`Admin Created`, admin)
+        process.exit();
+    }
+    catch(err){
+        console.log(err)
+        process.exit(1)
+    }
+}
+
+createAdmin();
